@@ -1,5 +1,5 @@
 # python:3.13-slim 3.13.18-slim
-FROM python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90
+FROM python:3.13-slim@sha256:cf20bb3fefbf62d66eeab943c46dedc1f9258a34420d874a52e6316667b50d2d
 
 ENV PYTHONUNBUFFERED=1
 ENV TZ=Europe/Brussels
