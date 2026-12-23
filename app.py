@@ -407,9 +407,11 @@ def get_client():
     try:
         client.authenticate()
     except Exception as e:
-        if "401" in str(e):
+        err = str(e)
+        if "401" in err:
             raise TricountAuthError("401")
-        if "422" in str(e):
+        if "422" in err or "device token" in err:
+            app.logger.warning("Credentials ongeldig voor user %s, nieuwe genereren: %s", user_id, e)
             creds = generate_user_credentials(user_id)
             client = tc.TricountAPI(creds)
             client.authenticate()
