@@ -409,7 +409,12 @@ def get_client():
     except Exception as e:
         if "401" in str(e):
             raise TricountAuthError("401")
-        raise
+        if "422" in str(e):
+            creds = generate_user_credentials(user_id)
+            client = tc.TricountAPI(creds)
+            client.authenticate()
+        else:
+            raise
     _client_cache[user_id] = client
     return client
 
